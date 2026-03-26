@@ -26,7 +26,7 @@ public class ProductSummaryService {
     @Value("${services.account.url:http://account-service:8082}")
     private String accountServiceUrl;
 
-    @Value("${services.credit.url:http://credit-service:8084}")
+    @Value("${services.credit.url:http://credit-service:8083}")
     private String creditServiceUrl;
 
     @Value("${services.card.url:http://card-service:8085}")

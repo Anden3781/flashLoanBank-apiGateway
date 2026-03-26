@@ -18,10 +18,14 @@ import java.util.List;
 
 @Slf4j
 @Component
-@RequiredArgsConstructor
-public class JwtAuthenticationFilter extends AbstractGatewayFilterFactory<JwtAuthenticationFilter.Config> {
+public class JwtAuthenticationGatewayFilterFactory extends AbstractGatewayFilterFactory<JwtAuthenticationGatewayFilterFactory.Config> {
 
     private final JwtUtil jwtUtil;
+
+    public JwtAuthenticationGatewayFilterFactory(JwtUtil jwtUtil) {
+        super(Config.class);
+        this.jwtUtil = jwtUtil;
+    }
 
     public static class Config {}
 

@@ -1,8 +1,37 @@
 spring:
   application:
     name: api-gateway
+  # Configuración para que busque al Config Server en Docker
   config:
-    import: "optional:configserver:http://localhost:8888"
+    import: "optional:configserver:http://config-server:8888"
+  
+  # Evita errores de bloqueo en el arranque (Spring Boot 3 + WebFlux)
+  main:
+    web-application-type: reactive
+    allow-bean-definition-overriding: true
+
+  cloud:
+    gateway:
+      # Habilita que el Gateway cree rutas automáticas usando Eureka
+      discovery:
+        locator:
+          enabled: true
+          lower-case-service-id: true
+      # Ajuste de tiempos para evitar que muera por lentitud en la red
+      httpclient:
+        connect-timeout: 10000
+        response-timeout: 10s
+
+# Configuración para registrarse en el Discovery Server
+eureka:
+  client:
+    service-url:
+      defaultZone: http://discovery-server:8761/eureka/
+    fetch-registry: true
+    register-with-eureka: true
+  instance:
+    # Crucial en Docker para que Eureka use nombres de contenedor
+    prefer-ip-address: true
 
 server:
-  port: 8080
+  port: 8089
