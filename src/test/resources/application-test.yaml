@@ -1,0 +1,15 @@
+spring:
+  config:
+    enabled: false
+  cloud:
+    gateway:
+      discovery:
+        locator:
+          enabled: false
+
+eureka:
+  client:
+    enabled: false
+
+jwt:
+  secret: flashloanbank_secret_key_32_chars_long_!!
