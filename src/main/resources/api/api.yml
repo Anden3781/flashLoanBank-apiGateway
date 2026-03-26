@@ -1,0 +1,64 @@
+openapi: 3.0.3
+info:
+  title: API Gateway Summary API - FlashLoan Bank
+  version: 1.0.0
+  description: API consolidada en el Gateway para obtener el resumen de productos de un cliente. Utiliza Redis para almacenamiento en caché.
+
+servers:
+  - url: /api/v1/summary
+    description: API Gateway Summary context path
+
+paths:
+  /customer/{customerId}:
+    get:
+      summary: Obtener resumen consolidado de productos
+      description: Consulta en paralelo cuentas, créditos y tarjetas. Los resultados se cachean en Redis por 10 minutos.
+      operationId: getConsolidatedSummary
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: customerId
+          in: path
+          required: true
+          schema:
+            type: string
+          example: "CUST-001"
+      responses:
+        '200':
+          description: Resumen consolidado obtenido
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProductSummary'
+        '401':
+          description: No autorizado (Token JWT faltante o inválido)
+
+components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+  schemas:
+    ProductSummary:
+      type: object
+      properties:
+        customerId:
+          type: string
+          example: "CUST-001"
+        accounts:
+          type: array
+          items:
+            type: object
+          description: Lista de cuentas bancarias
+        credits:
+          type: array
+          items:
+            type: object
+          description: Lista de productos de crédito
+        cards:
+          type: array
+          items:
+            type: object
+          description: Lista de tarjetas de crédito y débito
