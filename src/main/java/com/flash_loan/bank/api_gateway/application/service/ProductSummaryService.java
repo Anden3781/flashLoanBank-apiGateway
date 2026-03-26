@@ -72,9 +72,9 @@ public class ProductSummaryService {
                 .retrieve()
                 .bodyToFlux(Object.class)
                 .collectList()
-                .onErrorReturn(e -> {
+                .onErrorResume(e -> {
                     log.error("Error fetching from {}: {}", url, e.getMessage());
-                    return Collections.emptyList();
+                    return Mono.just(Collections.emptyList());
                 })
         );
     }
